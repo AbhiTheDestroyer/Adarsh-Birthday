@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~/adarsh/birthday — booting...</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- cursor glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ambient particle canvas (used across whole page) -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ============ BOOT SCREEN ============ -->
+<section id="bootScreen" class="boot-screen">
+  <div class="boot-window">
+    <div class="boot-titlebar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="boot-title">brotherhood.sh — running</span>
+    </div>
+    <div class="boot-body">
+      <pre id="bootLines" class="boot-lines"></pre>
+      <div class="boot-progress-row">
+        <div class="boot-progress-track"><div class="boot-progress-fill" id="bootFill"></div></div>
+        <span id="bootPercent">0%</span>
+      </div>
+      <p class="boot-welcome" id="bootWelcome"></p>
+    </div>
+  </div>
+  <button id="skipBoot" class="skip-btn">skip ⏭</button>
+</section>
+
+<!-- ============ MAIN SITE ============ -->
+<main id="site" class="site hidden">
+
+  <!-- floating dock controls -->
+  <div class="dock">
+    <button id="musicBtn" class="dock-btn" title="Toggle music">🔇</button>
+    <span class="dock-label">F1ND_ADARSH.exe</span>
+  </div>
+
+  <!-- ===== SCENE 2 : HERO / GLITCH REVEAL ===== -->
+  <section id="hero" class="scene hero-scene">
+    <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+    <div class="confetti-layer" id="confettiLayer"></div>
+    <div class="hero-content">
+      <p class="eyebrow">// system.notify(self == "Adarsh")</p>
+      <h1 class="glitch" data-text="HAPPY BIRTHDAY ADARSH">HAPPY BIRTHDAY ADARSH</h1>
+      <p class="hero-sub">Build <span class="accent">v23</span> of you just shipped. No rollbacks needed.</p>
+      <div class="scroll-hint">
+        <span>scroll to deploy the story</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 3 : TIMELINE ===== -->
+  <section id="timeline" class="scene timeline-scene">
+    <p class="section-eyebrow">git log --oneline --our-friendship</p>
+    <h2 class="section-title">commit history</h2>
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="commit-card" data-side="left">
+        <div class="commit-dot"></div>
+        <div class="commit-card-inner glass">
+          <span class="commit-hash">#a1b2c3</span>
+          <h3>Year 1 — git init</h3>
+          <p>We met as two strangers in a classroom and in the same group because of our roll number magic, both pretending we understood all topic clearly. Nobody warned either of us this would turn into a lifelong merge conflict we'd never want resolved.</p>
+        </div>
+      </div>
+
+      <div class="commit-card" data-side="right">
+        <div class="commit-dot"></div>
+        <div class="commit-card-inner glass">
+          <span class="commit-hash">#d4e5f6</span>
+          <h3>Year 2 — feature/coding-together</h3>
+          <p>Shared one room with two laptop charger, two brains, and zero idea what a segmentation fault was. Wrote our first real programs side by side and somehow both survived viva.</p>
+        </div>
+      </div>
+
+      <div class="commit-card" data-side="left">
+        <div class="commit-dot"></div>
+        <div class="commit-card-inner glass">
+          <span class="commit-hash">#g7h8i9</span>
+          <h3>Year 3 — branch: assignments</h3>
+          <p>Late-night debugging sessions powered by Tension, Masti, Majak and panic. Lab exams where "it works on my machine" became our unofficial motto. Somehow we always submitted on time. Somehow. Sometime, you check your assignment and lab copy by yourself with RED PEN haha..</p>
+        </div>
+      </div>
+
+      <div class="commit-card" data-side="right">
+        <div class="commit-dot"></div>
+        <div class="commit-card-inner glass">
+          <span class="commit-hash">#j1k2l3</span>
+          <h3>Hackathons — overnight builds</h3>
+          <p>Caffeine, broken builds at 4 AM, and a working demo by 9. We didn't always win the hackathon, but we never lost each other in the process.</p>
+        </div>
+      </div>
+
+      <div class="commit-card" data-side="left">
+        <div class="commit-dot"></div>
+        <div class="commit-card-inner glass">
+          <span class="commit-hash">#m4n5o6</span>
+          <h3>Placement dreams — in progress</h3>
+          <p>About to come resumes, rejections, mock interviews at 1 AM, and "bhai tu kar lega" texts that meant more than they should have. The dream's still compiling. We're still building it together.</p>
+        </div>
+      </div>
+
+      <div class="commit-card" data-side="right">
+        <div class="commit-dot"></div>
+        <div class="commit-card-inner glass">
+          <span class="commit-hash">#HEAD</span>
+          <h3>Infinite memories — main branch</h3>
+          <p>No merge conflicts here. Just years of memories committed permanently, with no force-push ever going to erase them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 4 : FUNNY DEV SECTION ===== -->
+  <section id="jokes" class="scene jokes-scene">
+    <p class="section-eyebrow">console.log(friendship)</p>
+    <h2 class="section-title">stack trace of us</h2>
+    <div class="joke-grid">
+      <div class="joke-card glass tilt-card"><code>404</code><span>Age Not Found</span></div>
+      <div class="joke-card glass tilt-card">
+        <code>while (alive) {<br>&nbsp;&nbsp;KeepSmiling();<br>}</code>
+      </div>
+      <div class="joke-card glass tilt-card"><code>Friendship++;</code><span>overflow impossible</span></div>
+      <div class="joke-card glass tilt-card"><code>No Overflow Detected</code><span>stack is infinite here</span></div>
+      <div class="joke-card glass tilt-card"><code>Compilation Successful</code><span>0 errors, 0 warnings, 1 brother</span></div>
+      <div class="joke-card glass tilt-card"><code>Life.exe</code><span>Running... (PID: Adarsh)</span></div>
+      <div class="joke-card glass tilt-card"><code>Memory Leak?</code><span>Never in friendship.exe</span></div>
+      <div class="joke-card glass tilt-card"><code>try { adulting(); }<br>catch { callBestFriend(); }</code></div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 5 : GIFT BOX ===== -->
+  <section id="gift" class="scene gift-scene">
+    <p class="section-eyebrow">// one payload left to unpack</p>
+    <h2 class="section-title">open_gift.exe</h2>
+    <div class="gift-box" id="giftBox">
+      <div class="gift-lid"></div>
+      <div class="gift-body">
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+      </div>
+      <p class="gift-hint" id="giftHint">click to unwrap</p>
+    </div>
+    <div class="gift-message glass" id="giftMessage">
+      <button class="close-msg" id="closeMsg">×</button>
+      <p class="msg-from">From: Abhishek Kumar</p>
+      <div class="msg-body" id="msgBody"></div>
+      <p class="msg-sign">— Your Brother, always.</p>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 6 : FLOATING CODE / MATRIX ===== -->
+  <section id="techverse" class="scene tech-scene">
+    <canvas id="matrixCanvas" class="matrix-canvas"></canvas>
+    <div class="tech-content">
+      <p class="section-eyebrow">our toolchain</p>
+      <h2 class="section-title">the stack we grew up on</h2>
+      <div class="tech-cloud" id="techCloud"></div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 7 : BIRTHDAY CAKE ===== -->
+  <section id="cakeScene" class="scene cake-scene">
+    <p class="section-eyebrow">npm run celebrate</p>
+    <h2 class="section-title">one more click, Adarsh</h2>
+    <div class="cake-wrap">
+      <div class="cake" id="cake">
+        <div class="flame f1"></div>
+        <div class="flame f2"></div>
+        <div class="flame f3"></div>
+        <div class="candle c1"></div>
+        <div class="candle c2"></div>
+        <div class="candle c3"></div>
+        <div class="cake-top"></div>
+        <div class="cake-drip"></div>
+        <div class="cake-mid"></div>
+        <div class="cake-base"></div>
+        <div class="plate"></div>
+      </div>
+      <p class="cake-hint" id="cakeHint">click the candles to light them</p>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 8 : STATS DASHBOARD ===== -->
+  <section id="stats" class="scene stats-scene">
+    <p class="section-eyebrow">GET /api/friendship/stats</p>
+    <h2 class="section-title">status: 200 OK</h2>
+    <div class="stats-grid">
+      <div class="stat-card glass">
+        <span class="stat-value" data-target="9999" data-suffix="+">0</span>
+        <span class="stat-label">Friendship Level</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-value" data-target="100" data-suffix="%">0</span>
+        <span class="stat-label">Trust</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-value-text">Unlimited</span>
+        <span class="stat-label">Roasting</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-value-text">∞</span>
+        <span class="stat-label">Assignments Shared</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-value-text">Countless</span>
+        <span class="stat-label">Bug Fixes Together</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-value" data-target="100" data-suffix="%">0</span>
+        <span class="stat-label">Future Success Probability</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 9 : DREAM SECTION ===== -->
+  <section id="dream" class="scene dream-scene">
+    <div class="dream-text" id="dreamText">
+      <p data-line>One day...</p>
+      <p data-line>We'll become successful engineers.</p>
+      <p data-line>We'll build products that matter.</p>
+      <p data-line>We'll start companies of our own.</p>
+      <p data-line>We'll make our families proud.</p>
+      <p data-line>And years later...</p>
+      <p data-line class="dream-final">we'll remember these college days, and smile.</p>
+       <p data-line>Kya kuch ho jaaye khatarnak hn...</p>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 10 : FINAL SCENE ===== -->
+  <section id="finalScene" class="scene final-scene">
+    <canvas id="starsCanvas" class="stars-canvas"></canvas>
+    <div class="final-content">
+      <h2 class="final-title">Happy Birthday, Adarsh</h2>
+      <p class="final-line">Keep learning. Keep building. Keep smiling.</p>
+      <p class="final-line">May your code always compile.</p>
+      <p class="final-line">May your bugs always be easy.</p>
+      <p class="final-line">May your dreams always execute successfully.</p>
+      <p class="final-sign">— Your Brother, Abhishek Kumar ❤️</p>
+      <button class="replay-btn" id="replayBtn">↻ run again</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
